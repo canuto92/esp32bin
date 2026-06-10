@@ -22,7 +22,7 @@
 #include "nvs_flash.h"
 #include "nvs.h"
 
-#define APP_VERSION   "1.0.3"
+#define APP_VERSION   "1.0.4"
 #define MFG_PARTITION "mfg_data"
 
 static const char *TAG = "OTA_TEST";
