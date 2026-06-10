@@ -14,3 +14,26 @@ CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
 
 # Logs
 CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# =============================================================================
+# Bootloader Factory Reset — Botón de recuperación (usando GPIO4)
+# =============================================================================
+#
+# Esta es la forma RECOMENDADA de implementar un botón de recovery sin
+# añadir botones extras en la placa y sin escribir código en la aplicación.
+#
+# El bootloader de 2da etapa chequea el pin ANTES de cargar cualquier
+# firmware (ota_0, ota_1 o factory). Si el GPIO se mantiene presionado
+# durante CONFIG_BOOTLOADER_HOLD_TIME_GPIO segundos, borra las particiones
+# indicadas y fuerza el arranque en la partición factory.
+#
+# GPIO elegido: 4 (no-strapping, seguro).
+#
+# ⚠️  NUNCA usar GPIO0 para esto (es strapping pin del ROM).
+# =============================================================================
+CONFIG_BOOTLOADER_FACTORY_RESET=y
+CONFIG_BOOTLOADER_NUM_PIN_FACTORY_RESET=4
+CONFIG_BOOTLOADER_HOLD_TIME_GPIO=5
+CONFIG_BOOTLOADER_FACTORY_RESET_PIN_LEVEL=0
+CONFIG_BOOTLOADER_DATA_FACTORY_RESET="nvs,otadata"
+

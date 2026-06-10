@@ -1,0 +1,23 @@
+# ESP-IDF build output
+build/
+
+# SDK config (generated, machine-specific)
+sdkconfig
+sdkconfig.old
+sdkconfig.defaults.esp32*
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
